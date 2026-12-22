@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elzin &amp; Aydin — Very Nice, Cute &amp; Good Boys | made by Farshid,F&amp;F</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg-deep: #0b1124;
+      --bg-mid: #162142;
+      --card: rgba(24, 36, 70, 0.9);
+      --border: rgba(250, 204, 21, 0.3);
+      --gold: #facc15;
+      --sky: #38bdf8;
+      --emerald: #34d399;
+      --pink: #f472b6;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 20% 12%, rgba(56, 189, 248, 0.25), transparent 42%),
+        radial-gradient(circle at 82% 22%, rgba(244, 114, 182, 0.22), transparent 44%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 17, 36, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 900;
+      font-size: 1.08rem;
+      letter-spacing: 0.03em;
+      color: #fef08a;
+    }
+    .pill-gold {
+      background: var(--gold);
+      color: #1c1917;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    header {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 2.25rem;
+      text-align: center;
+    }
+    .photo-frame {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto 1.35rem;
+      padding: 5px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--sky), var(--gold), var(--pink));
+      box-shadow: 0 18px 42px rgba(56, 189, 248, 0.28);
+    }
+    .photo-inner {
+      width: 100%;
+      min-height: 240px;
+      border-radius: 18px;
+      background: #0f172a;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-inner img {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+    }
+    .photo-fallback {
+      padding: 2rem 1rem;
+      color: #7dd3fc;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: none;
+    }
+    h1 {
+      margin: 0 0 0.55rem;
+      font-size: clamp(2rem, 5.8vw, 3.65rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, #7dd3fc, #facc15);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .credit {
+      display: inline-block;
+      margin: 0 auto 1rem;
+      padding: 0.32rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--gold);
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+    .hero-sub {
+      margin: 0 auto 1.75rem;
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .star-bars {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+    .star-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 0.65rem 1.05rem;
+      border-radius: 999px;
+    }
+    .star-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 0.58rem 1.1rem;
+      background: linear-gradient(90deg, var(--sky), var(--emerald));
+      color: #042f2e;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .star-btn.aydin-btn {
+      background: linear-gradient(90deg, var(--gold), #fb923c);
+      color: #1c1917;
+    }
+    .star-btn:active { transform: scale(0.96); }
+    .star-count {
+      font-weight: 900;
+      color: var(--gold);
+      font-size: 0.95rem;
+    }
+    main {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem 3.5rem;
+      display: grid;
+      gap: 1.75rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      border-top: 4px solid var(--sky);
+      border-radius: 18px;
+      padding: 1.35rem 1.2rem;
+      text-align: center;
+    }
+    .card.gold { border-top-color: var(--gold); }
+    .card.pink { border-top-color: var(--pink); }
+    .card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.45rem;
+    }
+    .card h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.15rem;
+      color: #ffffff;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .quote-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.75rem 1.4rem;
+      text-align: center;
+    }
+    .quote-text {
+      margin: 0 0 1rem;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fef08a;
+    }
+    .next-btn {
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--gold);
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .next-btn:hover { background: rgba(250, 204, 21, 0.24); }
+    footer {
+      text-align: center;
+      padding: 0 1.25rem 2.5rem;
+      color: #94a3b8;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    @media (max-width: 720px) {
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="brand">
+      <span>&#11088; ELZIN &amp; AYDIN</span>
+      <span class="pill-gold">100% Good Boys</span>
+    </div>
+    <span style="font-size:0.82rem;color:#cbd5e1;font-weight:700;">Official Fan Page</span>
+  </nav>
+
+  <header>
+    <div class="photo-frame">
+      <div class="photo-inner">
+        <img
+          src="photo.jpeg"
+          alt="Elzin and Aydin"
+          onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='photo.jpg';}else{this.style.display='none';document.getElementById('photo-fallback').style.display='block';}"
+        />
+        <div id="photo-fallback" class="photo-fallback">
+          &#127775; Upload <strong>photo.jpeg</strong> next to <strong>index.html</strong> to show Elzin &amp; Aydin's picture here! &#11088;
+        </div>
+      </div>
+    </div>
+
+    <h1>Elzin &amp; Aydin Are Very Nice, Cute &amp; Good Boys!</h1>
+    <div><span class="credit">made by Farshid,F&amp;F</span></div>
+    <p class="hero-sub">
+      An official appreciation page dedicated to Elzin and Aydin—always kind, super cute, polite, and the best duo around.
+    </p>
+
+    <div class="star-bars">
+      <div class="star-bar">
+        <button id="elzin-btn" class="star-btn" type="button">+ Star for Elzin</button>
+        <span id="elzin-count" class="star-count">&#11088; 100</span>
+      </div>
+      <div class="star-bar">
+        <button id="aydin-btn" class="star-btn aydin-btn" type="button">+ Star for Aydin</button>
+        <span id="aydin-count" class="star-count">&#11088; 100</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid-3" aria-label="Why Elzin and Aydin Are Awesome">
+      <article class="card">
+        <div class="card-icon">&#128522;</div>
+        <h2>Very Nice</h2>
+        <p>Elzin and Aydin are always friendly, helpful, and kind to everyone every single day.</p>
+      </article>
+
+      <article class="card pink">
+        <div class="card-icon">&#10024;</div>
+        <h2>Super Cute</h2>
+        <p>Both of them bring bright smiles, fun energy, and great vibes wherever they go.</p>
+      </article>
+
+      <article class="card gold">
+        <div class="card-icon">&#127942;</div>
+        <h2>Certified Good Boys</h2>
+        <p>Polite, cheerful, and officially rated 10 out of 10 by Farshid &amp; F&amp;F.</p>
+      </article>
+    </section>
+
+    <section class="quote-box">
+      <p id="compliment-text" class="quote-text">&ldquo;Elzin and Aydin are the nicest and cutest good boys ever!&rdquo;</p>
+      <button id="next-compliment" class="next-btn" type="button">Show Another Compliment &rarr;</button>
+    </section>
+  </main>
+
+  <footer>
+    Elzin &amp; Aydin Appreciation Page &bull; made by Farshid,F&amp;F
+  </footer>
+
+  <script>
+    const ELZIN_KEY = "elzin_stars_v1";
+    const AYDIN_KEY = "aydin_stars_v1";
+
+    let elzinStars = 100;
+    let aydinStars = 100;
+    try {
+      const eSaved = Number(localStorage.getItem(ELZIN_KEY));
+      const aSaved = Number(localStorage.getItem(AYDIN_KEY));
+      if (eSaved >= 100) elzinStars = eSaved;
+      if (aSaved >= 100) aydinStars = aSaved;
+    } catch (e) {}
+
+    const elzinEl = document.getElementById("elzin-count");
+    const aydinEl = document.getElementById("aydin-count");
+    elzinEl.textContent = `⭐ ${elzinStars.toLocaleString()}`;
+    aydinEl.textContent = `⭐ ${aydinStars.toLocaleString()}`;
+
+    document.getElementById("elzin-btn").onclick = () => {
+      elzinStars += 1;
+      elzinEl.textContent = `⭐ ${elzinStars.toLocaleString()}`;
+      try { localStorage.setItem(ELZIN_KEY, String(elzinStars)); } catch (e) {}
+    };
+
+    document.getElementById("aydin-btn").onclick = () => {
+      aydinStars += 1;
+      aydinEl.textContent = `⭐ ${aydinStars.toLocaleString()}`;
+      try { localStorage.setItem(AYDIN_KEY, String(aydinStars)); } catch (e) {}
+    };
+
+    const compliments = [
+      "Elzin and Aydin are the nicest and cutest good boys ever!",
+      "Everyone loves hanging out with Elzin & Aydin because they are so kind!",
+      "10/10 polite, helpful, and super cute—way to go, Elzin and Aydin!",
+      "Elzin & Aydin make every day brighter just by being such good boys!"
+    ];
+    let idx = 0;
+    document.getElementById("next-compliment").onclick = () => {
+      idx = (idx + 1) % compliments.length;
+      document.getElementById("compliment-text").textContent = `“${compliments[idx]}”`;
+    };
+  </script>
+</body>
+</html>
